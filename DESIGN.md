@@ -360,7 +360,7 @@ A 72ch printed sheet on the plate, held by two translucent tape strips at its to
 Home page only; the projects page already names its two colours on the PERSONAL and UNIVERSITY tapes. A 1U panel: LEGEND tape at 0.75rem followed by four term/definition pairs; each term is a 22×6px cable swatch, a condensed upper-case colour name, and a Barlow 500 definition. Wraps with 10px × 22px gaps.
 
 ### Footer
-A 1U blanking panel in `rail` steel with `rail-ink` print at 0.875rem / 500, dark screws, copyright only. Links hover to `cable-yellow`.
+A 1U blanking panel in `rail` steel with `rail-ink` print at 0.875rem / 500, dark screws, copyright at left, Privacy and Terms at right. Links hover to `cable-yellow`.
 
 ### LEDs
 7px round; off is `led-off` with an inset ring. `.led.up` is green with a 5px glow; on load it runs `linkup` (off → amber → green, 0.6s, `cubic-bezier(0.16,1,0.3,1)`) delayed `0.25s + --i × 80ms`, once. Under `prefers-reduced-motion: reduce` every transition and animation is off and LEDs render green static.
@@ -383,4 +383,4 @@ A 1U blanking panel in `rail` steel with `rail-ink` print at 0.875rem / 500, dar
 - **Don't** use hard offset shadows; tape and the sheet lift with a soft two-layer drop shadow.
 - **Don't** introduce icon fonts, raster hardware imagery, or SVG beyond brand marks on cable labels; hardware is CSS.
 - **Don't** use Barlow Condensed in sentence case or for body copy, and don't set Sometype Mono for prose.
-- **Don't** load third-party fonts or scripts; everything is served from the site root.
+- **Don't** load third-party fonts or scripts; everything is served from the site root, except the GoatCounter counter.
