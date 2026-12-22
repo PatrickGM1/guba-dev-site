@@ -225,7 +225,7 @@ A powder-coated white cabinet with black steel rails, grey aluminium plates, whi
 ### Secondary
 - **Link Green** (`led-green`) and **Link Amber** (`led-amber`): LED states only, always with a matching 4–5px glow. Green is link-up; amber is the transient state in the link-up and the blink in the activity animation. Never used for text or surfaces.
 - **Ident Blue** (`led-ident`): the identify/status LED on bezels and sleds, a fixed literal in the stylesheet, not a custom property.
-- **Contact Gold** (`contact-gold`): the eight gold contacts at the tip of an RJ45 plug, drawn as a 1px repeating gradient.
+- **Contact Gold** (`contact-gold`): the eight gold contacts at the tip of an RJ45 plug, drawn as 1px bars on a darker gold.
 
 ### Neutral
 - **Cabinet** (`rack`): the page ground behind the bay; visible only above and below the rails' equipment and in the scrollbar track. Black cabinet: `#0b0b0c`.
@@ -324,7 +324,7 @@ The whole row is the link: a two-digit mono number, an RJ45 jack with a 5px LED,
 - **Cable colour:** `--cable` from the legend; orange by default, `.blue`, `.yellow`, `.green` override.
 - **Jack:** 26×22px `jack` block with a 12×5px `jack-slot`, LED top-right; a 14×10px strain-relief boot (cable colour at 78% brightness) where the cable leaves it.
 - **Label:** tape at 1rem, optional 14px inline brand SVG. **Tail:** optional 0.875rem Barlow 500 chip in plate colour riding the cable (a date in mono for posts). **Description:** optional second row at 0.9375rem, max 62ch.
-- **Plug:** 34×16px, plug-body gradient, plug-edge outline, gold contacts at the tip, skewed latch on top, boot in cable colour.
+- **Plug:** 42×22px inline SVG seen from the pin side: clear body with the jacket crimped in, eight conductors in T568B order (striped ones drawn as a tint), eight gold contacts at the tip. The boot is a ribbed 18px taper in cable colour.
 - **Hover / Focus:** label tape inverts; the cable flag (mono 0.75rem tape, the far end's host) fades in 44px from the right end and slides up 4px (0.16s opacity, 0.22s `cubic-bezier(0.16,1,0.3,1)`); the jack LED runs `act` (green/amber, 0.5s, 2 steps, infinite). Focus ring 2px `cable-orange`, 3px offset.
 - **Socket:** a 12×24px jack at the rail edge that the plug slides 11px into on hover or focus, while a white tracer crosses the jacket once (0.75s).
 - **Rows:** separated by a 1px `plate-lo` rule; 1U minimum each.

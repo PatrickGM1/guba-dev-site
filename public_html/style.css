@@ -497,43 +497,17 @@ h1.tape {
 
 .port .cable .spacer { flex: 1; min-width: 32px; }
 
-/* the far end: a loose RJ45 plug. Clear body, latch on top, eight gold contacts. */
+/* the far end: a loose RJ45 plug, seen from the pin side. Clear body with the
+   jacket crimped in, eight conductors in T568B order, eight gold contacts. */
 .plug {
   position: relative;
   z-index: 1;
   flex-shrink: 0;
-  width: 34px;
-  height: 16px;
+  width: 42px;
+  height: 22px;
   margin-left: -4px;
-  background: linear-gradient(180deg, #f3f4f2, #cfd2cf);
-  border: 1px solid #8e918e;
-  border-radius: 1px 3px 3px 1px;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
-}
-.plug::before {
-  /* contacts at the tip */
-  content: "";
-  position: absolute;
-  right: 1px;
-  top: 2px;
-  bottom: 2px;
-  width: 7px;
-  background: repeating-linear-gradient(180deg, #d9a441 0 1px, transparent 1px 1.5px);
-  opacity: 0.95;
-}
-.plug::after {
-  /* latch */
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: -6px;
-  width: 16px;
-  height: 7px;
-  background: linear-gradient(180deg, #f3f4f2, #d5d8d5);
-  border: 1px solid #8e918e;
-  border-bottom: 0;
-  border-radius: 2px 6px 0 0;
-  transform: skewX(-18deg);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 22'%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23dfe4e2'/%3E%3Cstop offset='1' stop-color='%23aab1ae'/%3E%3C/linearGradient%3E%3Crect x='.5' y='.5' width='41' height='21' rx='1.5' fill='url(%23b)' fill-opacity='.62' stroke='%237d8481'/%3E%3Cpath d='M10 2.5h31v17H10z' fill='%23e9eceb'/%3E%3Cpath d='M10 3h18v2H10z' fill='%23ffc48f'/%3E%3Cpath d='M10 5h18v2H10z' fill='%23f28a2e'/%3E%3Cpath d='M10 7h18v2H10z' fill='%23a5dcb9'/%3E%3Cpath d='M10 9h18v2H10z' fill='%232f6fd6'/%3E%3Cpath d='M10 11h18v2H10z' fill='%23a9c8f7'/%3E%3Cpath d='M10 13h18v2H10z' fill='%232fa35c'/%3E%3Cpath d='M10 15h18v2H10z' fill='%23d3b296'/%3E%3Cpath d='M10 17h18v2H10z' fill='%238a5a36'/%3E%3Cpath d='M28 2h13v18H28z' fill='%233b3f3d'/%3E%3Cpath d='M29 3h11v16H29z' fill='%23a87420'/%3E%3Cpath d='M29 3h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 5h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 7h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 9h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 11h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 13h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 15h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 17h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 3h2.5v16H29z' fill='%23fff' opacity='.35'/%3E%3Cpath d='M8.5 1v20M10.5 1v20' stroke='%236f7673' stroke-width='.8' opacity='.7'/%3E%3Cpath d='M1.5 1.8h39' stroke='%23fff' stroke-width='1.2' opacity='.85'/%3E%3Cpath d='M1.5 20.3h39' stroke='%23000' opacity='.22'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
 }
 /* Hot port: the plug seats in the rail socket and a tracer runs the jacket */
 .port .plug { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -545,22 +519,25 @@ h1.tape {
   background-position: -140px 0;
 }
 .port:hover .cable::before, .port:focus-visible .cable::before { animation: trace 0.75s cubic-bezier(0.3, 0.6, 0.3, 1) 1; }
-/* the boot on the loose end */
+/* the boot on the loose end: ribbed strain relief, widening into the plug */
 .plug i {
   position: absolute;
-  left: -14px;
-  top: 2px;
-  width: 14px;
-  height: 10px;
-  background: var(--cable);
-  filter: brightness(0.78);
-  border-radius: 2px 0 0 2px;
+  left: -17px;
+  top: 4px;
+  width: 18px;
+  height: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 35%, rgba(0, 0, 0, 0.28)),
+    repeating-linear-gradient(90deg, transparent 0 2px, rgba(0, 0, 0, 0.32) 2px 3px),
+    var(--cable);
+  filter: brightness(0.88);
+  clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 78%);
 }
 
 /* Cable flag: the far end's address, printed on tape, shown on hover or focus */
 .port .flag {
   position: absolute;
-  right: 44px;
+  right: 56px;
   top: 50%;
   transform: translateY(calc(-50% + 4px));
   font-family: var(--mono);
