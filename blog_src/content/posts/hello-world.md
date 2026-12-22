@@ -7,7 +7,7 @@ summary = "First post. Setting up a blog mostly so I have somewhere to dump thin
 
 First post. Setting up a blog mostly so I have somewhere to dump things I figure out.
 
-I'm Patrick, 3rd year CS student at University of Groningen.
+I'm Patrick, CS student at University of Groningen.
 
 At the moment I'm preoccupied with my wellbeing. I recently started going to the gym and eating healthier. I really enjoy going on long walks or long bike rides. I also have a plan to complete a [HYROX](https://hyrox.com/) race by summer 2027, and I'm looking for a partner for that.
 

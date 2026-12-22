@@ -18,6 +18,7 @@
   --u: 48px;                 /* one rack unit */
   --rail-w: 44px;
 
+  --spill: 0 0 0 0 transparent; /* LED light on the metal; black cabinet only */
   color-scheme: light;
   --rack: #c9c9c3;           /* cabinet interior, in shadow */
   --plate: #e4e4df;          /* brushed aluminium faceplate */
@@ -35,8 +36,12 @@
   --hole: #0a0a0b;
   --jack: #111113;
   --jack-slot: #3b3b40;
-  --bezel: #1f1f23;          /* server front */
-  --bezel-hi: #3a3a40;
+  --bezel: #2a2d33;          /* gunmetal server face */
+  --bezel-hi: #565b65;
+  --void: #101012;           /* open cabinet between servers */
+  --post: #2f2f34;           /* mounting posts back in the void */
+  --ear-hi: #dcdcd8;         /* bare aluminium rack ears */
+  --ear-lo: #a3a3a0;
   --sled: #2b2b30;
   --sled-hi: #3d3d44;
   --handle: #c9c9c4;
@@ -67,6 +72,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
+    --spill: 0 0 10px rgba(53, 224, 107, 0.16);
     --rack: #0b0b0c;
     --plate: #2c2c31;
     --plate-hi: #3f3f45;
@@ -79,16 +85,21 @@
     --hole: #2a2a2e;
     --jack: #0a0a0b;
     --jack-slot: #303035;
-    --bezel: #17171a;
-    --bezel-hi: #34343a;
-    --sled: #222226;
-    --sled-hi: #36363c;
+    --bezel: #383c44;
+    --bezel-hi: #6a707c;
+    --void: #030304;
+    --post: #1e1e22;
+    --ear-hi: #b9babb;
+    --ear-lo: #7e8084;
+    --sled: #17181b;
+    --sled-hi: #3c3f46;
     --strap: #3d3d44;
     --tape-shadow: 0 1px 1px rgba(0, 0, 0, 0.6), 0 3px 8px rgba(0, 0, 0, 0.45);
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --spill: 0 0 10px rgba(53, 224, 107, 0.16);
   --rack: #0b0b0c;
   --plate: #2c2c31;
   --plate-hi: #3f3f45;
@@ -101,10 +112,14 @@
   --hole: #2a2a2e;
   --jack: #0a0a0b;
   --jack-slot: #303035;
-  --bezel: #17171a;
-  --bezel-hi: #34343a;
-  --sled: #222226;
-  --sled-hi: #36363c;
+  --bezel: #383c44;
+  --bezel-hi: #6a707c;
+  --void: #030304;
+  --post: #1e1e22;
+  --ear-hi: #b9babb;
+  --ear-lo: #7e8084;
+  --sled: #17181b;
+  --sled-hi: #3c3f46;
   --strap: #3d3d44;
   --tape-shadow: 0 1px 1px rgba(0, 0, 0, 0.6), 0 3px 8px rgba(0, 0, 0, 0.45);
 }
@@ -203,9 +218,10 @@ a:focus-visible, .port:focus-visible, .nav-port:focus-visible { outline: 2px sol
 
 .vent {
   height: var(--u);
-  background-image: radial-gradient(circle, var(--vent) 1.6px, transparent 1.9px);
-  background-size: 10px 10px;
-  background-position: 0 4px;
+  /* set back from the equipment: the panel above throws a shadow on it */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.24), transparent 12px), radial-gradient(circle, var(--vent) 1.6px, transparent 1.9px);
+  background-size: auto, 10px 10px;
+  background-position: 0 0, 0 4px;
 }
 .vent.half { height: calc(var(--u) / 2); }
 
@@ -269,7 +285,7 @@ a:focus-visible, .port:focus-visible, .nav-port:focus-visible { outline: 2px sol
 .nav-port .jack::before { content: ""; position: absolute; left: 5px; bottom: 2px; width: 10px; height: 4px; background: var(--jack-slot); border-radius: 1px; }
 .nav-port .jack .led { position: absolute; top: 2px; right: 2px; width: 4px; height: 4px; }
 .nav-port:hover .tape { background: var(--ink); color: var(--tape); }
-.nav-port[aria-current="page"] .led, .nav-port:hover .led { background: var(--led-green); box-shadow: 0 0 5px var(--led-green); }
+.nav-port[aria-current="page"] .led, .nav-port:hover .led { background: var(--led-green); box-shadow: 0 0 5px var(--led-green), var(--spill); }
 
 /* Cabinet lights: a rocker switch. Pressed side is down. */
 .rocker {
@@ -324,7 +340,7 @@ a:focus-visible, .port:focus-visible, .nav-port:focus-visible { outline: 2px sol
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
   flex-shrink: 0;
 }
-.led.up { background: var(--led-green); box-shadow: 0 0 5px var(--led-green); }
+.led.up { background: var(--led-green); box-shadow: 0 0 5px var(--led-green), var(--spill); }
 
 /* Name panel */
 .panel.name { padding-top: var(--u); padding-bottom: var(--u); }
@@ -343,6 +359,8 @@ h1.tape {
   white-space: normal;
   max-width: max-content;
   text-wrap: balance;
+  /* same scissors as the small labels, so the lean stays a few pixels */
+  clip-path: polygon(0 0, 100% 3px, calc(100% - 4px) 100%, 3px 100%);
 }
 
 .lines { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 28px; }
@@ -351,6 +369,20 @@ h1.tape {
 /* Ports. The whole row is the link. The cable leaves the jack, carries its
    label tape, and ends in a loose RJ45 plug pointed at wherever it goes. */
 .ports { list-style: none; }
+.ports li { position: relative; }
+/* the socket at the rail that the loose plug clicks into */
+.ports li::after {
+  content: "";
+  position: absolute;
+  top: 12px;
+  right: calc(-1 * clamp(40px, 5vw, 96px));
+  width: 12px;
+  height: 24px;
+  background: var(--jack);
+  border-radius: 2px 0 0 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 0 rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
 .ports li + li { border-top: 1px solid var(--plate-lo); }
 
 .port {
@@ -503,12 +535,22 @@ h1.tape {
   border-radius: 2px 6px 0 0;
   transform: skewX(-18deg);
 }
+/* Hot port: the plug seats in the rail socket and a tracer runs the jacket */
+.port .plug { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+.port:hover .plug, .port:focus-visible .plug { transform: translateX(var(--seat, 11px)); }
+.port .cable::before {
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9) 70%, transparent);
+  background-size: 140px 100%;
+  background-repeat: no-repeat;
+  background-position: -140px 0;
+}
+.port:hover .cable::before, .port:focus-visible .cable::before { animation: trace 0.75s cubic-bezier(0.3, 0.6, 0.3, 1) 1; }
 /* the boot on the loose end */
 .plug i {
   position: absolute;
-  left: -13px;
+  left: -14px;
   top: 2px;
-  width: 13px;
+  width: 14px;
   height: 10px;
   background: var(--cable);
   filter: brightness(0.78);
@@ -553,11 +595,55 @@ h1.tape {
   list-style: none;
   margin: 0 calc(-1 * clamp(40px, 5vw, 96px));
   --ear: 30px;
+  /* between machines you look into the open cabinet: black, with the square-holed
+     mounting posts running down behind the ears */
+  background:
+    linear-gradient(var(--hole) 0 7px, transparent 7px) 11px 5px / 8px 16px repeat-y,
+    linear-gradient(var(--hole) 0 7px, transparent 7px) calc(100% - 11px) 5px / 8px 16px repeat-y,
+    linear-gradient(var(--post), var(--post)) 0 0 / var(--ear) 100% no-repeat,
+    linear-gradient(var(--post), var(--post)) 100% 0 / var(--ear) 100% no-repeat,
+    var(--void);
 }
+.servers { isolation: isolate; }
+.servers li { position: relative; }
 .servers li + li { margin-top: var(--u); }
+/* the category cable drops out from behind one ear and into the next machine */
+.servers li + li::before {
+  content: "";
+  position: absolute;
+  z-index: -1; /* behind both ears, so it stays connected when a machine lifts */
+  top: calc(-1 * var(--u) - 8px);
+  right: calc(var(--ear) / 2 - 4px);
+  width: 9px;
+  height: calc(var(--u) + 16px);
+  background: var(--c-blue);
+  box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.18), inset 1px 0 0 rgba(255, 255, 255, 0.25);
+}
+.servers li:has(.yellow)::before { background: var(--c-yellow); }
 
-.server { --cable: var(--c-blue); }
-.server.yellow { --cable: var(--c-yellow); }
+.server { --cable: var(--c-blue); --bar: #4d94ff; --bar-spill: rgba(77, 148, 255, 0.16); position: relative; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.server.yellow { --cable: var(--c-yellow); --bar: #ffc928; --bar-spill: rgba(255, 201, 40, 0.13); }
+/* light bar along the bottom lip, spilling into the gap below */
+.server::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: var(--ear);
+  right: var(--ear);
+  bottom: 0;
+  height: 2px;
+  background: var(--bar);
+  box-shadow: 0 3px 10px var(--bar-spill);
+  transform-origin: left;
+  opacity: 0.65;
+  transition: opacity 0.25s;
+}
+.servers li:focus-within .server::after { opacity: 1; }
+@media (hover: hover) {
+  /* the machine under the pointer comes forward off the posts */
+  .servers li:hover .server { transform: translateY(-4px); }
+  .servers li:hover .server::after { opacity: 1; box-shadow: 0 4px 14px 1px var(--bar-spill); }
+}
 
 .bezel {
   position: relative;
@@ -568,27 +654,34 @@ h1.tape {
   height: calc(var(--u) * 4);
   padding: 22px calc(var(--ear) + 14px) 24px calc(var(--ear) + 16px);
   background: var(--bezel);
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.5) 1px, transparent 1.3px);
-  background-size: 6px 6px;
-  box-shadow: inset 0 1px 0 var(--bezel-hi), inset 0 -1px 0 #000, 0 2px 4px rgba(0, 0, 0, 0.45);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 45%, rgba(0, 0, 0, 0.22)),
+    radial-gradient(circle, rgba(0, 0, 0, 0.32) 1px, transparent 1.3px);
+  background-size: auto, 6px 6px;
+  box-shadow: inset 0 1px 0 var(--bezel-hi), inset 0 -1px 0 #000, 0 3px 6px rgba(0, 0, 0, 0.6);
   color: var(--rail-ink);
 }
-/* rack ears over the rails, one pan-head screw in each corner */
+/* bare aluminium ears: a screw in each corner and a pull handle in the
+   category colour, standing off the metal on its own shadow */
 .bezel::before, .bezel::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   width: var(--ear);
-  background-color: #2c2c31;
-  background-image:
-    radial-gradient(circle at 50% 8px, #dcdcd7 0 3px, #8a8a86 4px, #3a3a3e 5px, transparent 6px),
-    radial-gradient(circle at 50% calc(100% - 8px), #dcdcd7 0 3px, #8a8a86 4px, #3a3a3e 5px, transparent 6px);
-  background-repeat: no-repeat;
+  --grip: calc(var(--ear) / 3);
+  background:
+    radial-gradient(circle at 50% 12px, #3a3a3e 0 1px, #77777a 1.5px 3.5px, #2a2a2e 4.5px, transparent 5.5px),
+    radial-gradient(circle at 50% calc(100% - 12px), #3a3a3e 0 1px, #77777a 1.5px 3.5px, #2a2a2e 4.5px, transparent 5.5px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px calc(100% - 3px), rgba(0, 0, 0, 0.3) calc(100% - 3px)) center / var(--grip) 104px no-repeat,
+    linear-gradient(var(--cable), var(--cable)) center / var(--grip) 104px no-repeat,
+    linear-gradient(#1a1a1d, #1a1a1d) center / calc(var(--grip) + 4px) 112px no-repeat,
+    linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.35)) calc(50% + 5px) calc(50% + 3px) / var(--grip) 108px no-repeat,
+    linear-gradient(180deg, var(--ear-hi), var(--ear-lo));
   z-index: 2;
 }
-.bezel::before { left: 0; box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 #000; }
-.bezel::after { right: 0; box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -1px 0 #000; }
+.bezel::before { left: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 1px 0 0 #000; }
+.bezel::after { right: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.5), -1px 0 0 #000; }
 
 /* service-tag pull-out at the bottom-left, carrying the port number */
 .bezel .num {
@@ -726,6 +819,19 @@ h1.tape {
   border-radius: 1px;
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
 }
+/* drive activity: a row of segment LEDs, --load of them lit by rack.js */
+.sled .handle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 38px;
+  width: 120px;
+  height: 5px;
+  --seg: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 12px);
+  background: linear-gradient(90deg, var(--led-green) 0 84px, var(--led-amber) 84px) 0 0 / calc(var(--load, 3) * 12px) 100% no-repeat, var(--led-off);
+  -webkit-mask: var(--seg);
+  mask: var(--seg);
+}
 .sled .leds {
   position: absolute;
   right: 11px;
@@ -753,6 +859,25 @@ h1.tape {
 }
 .sled .tape.url { font-family: var(--mono); font-size: 0.8125rem; }
 .sled svg { width: 15px; height: 15px; flex-shrink: 0; }
+/* the sled comes forward a few millimetres */
+.sled { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s; }
+.sled:hover, .sled:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: inset 0 1px 0 var(--sled-hi), inset 0 -1px 0 #000, inset 1px 0 0 rgba(255, 255, 255, 0.05), 0 5px 8px rgba(0, 0, 0, 0.6);
+}
+/* keep the pointer on the sled while it lifts off the bottom edge */
+.sled::before { content: ""; position: absolute; inset: 0 0 -4px; }
+/* a machine with one drive gets a blanking plate in the other bay */
+@media (min-width: 1241px) {
+  .bays:has(.sled:only-child)::before {
+    content: "";
+    width: 240px;
+    height: 120px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(180deg, transparent 0 9px, rgba(0, 0, 0, 0.55) 9px 12px, var(--sled-hi) 12px 13px) center 14px / calc(100% - 40px) 91px no-repeat, var(--sled);
+    box-shadow: inset 0 1px 0 var(--sled-hi), inset 0 -1px 0 #000;
+  }
+}
 .sled:hover .tape, .sled:focus-visible .tape { background: var(--c-yellow); }
 .sled:hover .leds .led.up, .sled:focus-visible .leds .led.up { animation: act 0.5s steps(2, end) infinite; }
 .sled:focus-visible { outline: 2px solid var(--c-orange); outline-offset: 3px; }
@@ -831,6 +956,34 @@ h1.tape {
 
 .panel .lede { max-width: 56ch; margin: 0 0 20px; font-size: 1.0625rem; }
 .panel .lede .tape { font-size: inherit; }
+
+/* Patch panels: any panel of ports is a machine too, gunmetal between bare
+   aluminium ears, so it stands off the plain faceplates around it */
+.panel:has(> .ports) {
+  --ear: 30px;
+  background-color: var(--bezel);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 45%, rgba(0, 0, 0, 0.22));
+  box-shadow: inset 0 1px 0 var(--bezel-hi), inset 0 -1px 0 #000, 0 3px 6px rgba(0, 0, 0, 0.45);
+  color: var(--rail-ink);
+}
+.panel:has(> .ports)::before, .panel:has(> .ports)::after {
+  top: 0;
+  bottom: 0;
+  width: var(--ear);
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 50% 12px, #3a3a3e 0 1px, #77777a 1.5px 3.5px, #2a2a2e 4.5px, transparent 5.5px),
+    radial-gradient(circle at 50% calc(100% - 12px), #3a3a3e 0 1px, #77777a 1.5px 3.5px, #2a2a2e 4.5px, transparent 5.5px),
+    linear-gradient(180deg, var(--ear-hi), var(--ear-lo));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.5), 0 0 0 1px #000;
+}
+.panel:has(> .ports)::before { left: 0; }
+.panel:has(> .ports)::after { right: 0; }
+.panel > .ports { position: relative; z-index: 1; } /* plugs and sockets sit on the ear */
+.panel > .ports li + li { border-top-color: rgba(0, 0, 0, 0.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07); }
+.panel > .ports .tail { background: var(--bezel); }
 
 /* Legend */
 .legend {
@@ -919,16 +1072,20 @@ footer.panel::before, footer.panel::after { background: linear-gradient(90deg, t
   --cable: var(--c-green);
   position: absolute;
   top: calc(-2 * var(--u));
-  bottom: calc(-3 * var(--u));
+  bottom: calc(-4 * var(--u)); /* runs on behind the next panel, wherever rack.js puts it */
   right: 0;
   width: 112px;
   display: flex;
   align-items: stretch;
   gap: 5px;
   padding: 0 12px;
-  z-index: 1;
+  z-index: 0;
 }
+/* the run beside a page name: one cable per link on the page */
+.loom.run { top: calc(-1 * var(--u)); bottom: calc(-1 * var(--u)); right: clamp(40px, 5vw, 96px); width: auto; }
 .loom .c {
+  position: relative;
+  overflow: hidden;
   width: 9px;
   border-radius: 0;
   background: var(--cable);
@@ -936,6 +1093,19 @@ footer.panel::before, footer.panel::after { background: linear-gradient(90deg, t
 }
 .loom.left { right: auto; left: 0; }
 .loom .c:nth-child(2n) { filter: brightness(0.92); }
+.loom .c.blue { --cable: var(--c-blue); }
+.loom .c.yellow { --cable: var(--c-yellow); }
+.loom .c.orange { --cable: var(--c-orange); }
+/* the hovered link's cable carries the same tracer as its port */
+.loom .c::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.9) 70%, transparent) 0 0 / 100% 140px no-repeat;
+  transform: translateY(-140px);
+}
+.loom .c.hot { filter: brightness(1.15); }
+.loom .c.hot::after { animation: drop 0.75s cubic-bezier(0.3, 0.6, 0.3, 1) 1; }
 
 .loom::after {
   content: "";
@@ -993,19 +1163,28 @@ footer.panel::before, footer.panel::after { background: linear-gradient(90deg, t
 .post table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 20px; }
 .post th, .post td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--plate-lo); }
 
-/* Motion. One authored moment: the link-up sequence. */
+/* Motion. The rack powers up (LED link-up), then idles: LEDs flicker with
+   traffic, driven by rack.js. */
+.led.blip { opacity: 0.2; }
+@keyframes bar { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes drop { from { transform: translateY(-140px); } to { transform: translateY(100%); } }
+@keyframes trace { from { background-position: -140px 0; } to { background-position: calc(100% + 140px) 0; } }
 @keyframes linkup {
   0%   { background: var(--led-off); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5); }
   45%  { background: var(--led-amber); box-shadow: 0 0 5px var(--led-amber); }
-  100% { background: var(--led-green); box-shadow: 0 0 5px var(--led-green); }
+  100% { background: var(--led-green); box-shadow: 0 0 5px var(--led-green), var(--spill); }
 }
 @keyframes act {
-  0%   { background: var(--led-green); box-shadow: 0 0 5px var(--led-green); }
+  0%   { background: var(--led-green); box-shadow: 0 0 5px var(--led-green), var(--spill); }
   50%  { background: var(--led-amber); box-shadow: 0 0 4px var(--led-amber); }
-  100% { background: var(--led-green); box-shadow: 0 0 5px var(--led-green); }
+  100% { background: var(--led-green); box-shadow: 0 0 5px var(--led-green), var(--spill); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .server::after { animation: bar 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .servers li:nth-child(2) .server::after { animation-delay: 0.12s; }
+  .servers li:nth-child(3) .server::after { animation-delay: 0.24s; }
+  .servers li:nth-child(4) .server::after { animation-delay: 0.36s; }
   .led.up {
     background: var(--led-off);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
@@ -1015,7 +1194,18 @@ footer.panel::before, footer.panel::after { background: linear-gradient(90deg, t
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  .port .flag { transform: translate(-50%, -50%); }
+  .port .flag { transform: translateY(-50%); }
+}
+
+/* Middling rack: the IO block goes first, then the drives drop to their own row */
+@media (max-width: 1240px) {
+  .bezel { height: auto; min-height: calc(var(--u) * 4); }
+  .io { display: none; }
+}
+@media (max-width: 1080px) {
+  .bezel { padding-bottom: 32px; }
+  .bezel .id { flex-basis: calc(100% - 64px); }
+  .bays { margin-left: 60px; }
 }
 
 /* Narrow rack */
@@ -1028,9 +1218,13 @@ footer.panel::before, footer.panel::after { background: linear-gradient(90deg, t
   .panel::before { left: 6px; }
   .panel::after { right: 6px; }
   .panel.tall::before, .panel.tall::after { top: 20px; }
+  .panel:has(> .ports) { --ear: 12px; }
+  .panel:has(> .ports)::before, .panel:has(> .ports)::after { top: 0; }
   .panel.name { padding-top: 32px; padding-bottom: 32px; }
   .name-grid { grid-template-columns: 1fr; }
   .lines .tape { font-size: 1rem; white-space: normal; }
+  .ports li::after { right: -20px; width: 7px; }
+  .port { --seat: 5px; }
   .nav { gap: 8px; }
   .port { column-gap: 10px; }
   .port .cable { padding-left: 30px; margin-left: -10px; gap: 8px; margin-right: -12px; }
@@ -1047,6 +1241,7 @@ footer.panel::before, footer.panel::after { background: linear-gradient(90deg, t
   .bezel .id { flex-basis: 100%; }
   .bays { margin-left: 0; width: 100%; }
   .sled { width: 100%; height: 88px; }
+  .sled .handle::after { top: 31px; }
   .bays { gap: 8px; }
   .bezel .pwr { width: 30px; height: 30px; }
   .io { display: none; }
