@@ -15,8 +15,14 @@ colors:
   hole: "#0a0a0b"
   jack: "#111113"
   jack-slot: "#3b3b40"
-  bezel: "#1f1f23"
-  bezel-hi: "#45454c"
+  bezel: "#2a2d33"
+  bezel-hi: "#565b65"
+  void: "#101012"
+  post: "#2f2f34"
+  ear-hi: "#dcdcd8"
+  ear-lo: "#a3a3a0"
+  bar-blue: "#4d94ff"
+  bar-yellow: "#ffc928"
   bezel-print: "#d8d8d3"
   sled: "#2b2b30"
   sled-hi: "#3d3d44"
@@ -197,7 +203,7 @@ The site is the rack Patrick works in. Two dark steel rails frame every page wit
 
 Density is that of a well-labelled cabinet: flat, physical, and busy with small hardware (screws, LEDs, vents, boots, latches) while the text itself stays sparse and large. Depth is mechanical, never atmospheric: a tape sits a millimetre proud of its plate, a bezel is recessed behind its ears, a cable has a highlight on top and a shade underneath. Two cabinets exist, white (default in light) and black (default under a dark OS scheme); the plate, rails, vents and bezels change, the tape stays white in both, because printed label tape is white in every cabinet. The build refuses the dark-mode developer portfolio: no hero, no muted intro paragraph, no chip row, no hairline card list.
 
-Motion is one authored moment plus one response. On load the port LEDs run a link-up sequence (off, amber, green, staggered 80ms, once). Hover or focus on a port blinks its activity LED and reveals a cable flag naming the far end. Reduced motion shows green LEDs static and no flag transition.
+The rack powers up, then idles. On load the LEDs run a link-up sequence (off, amber, green, staggered 80ms, once). After that LEDs flicker with irregular traffic. Hover or focus on a port runs a tracer down the cable, seats the plug in its rail socket, blinks the LED and shows a flag naming the far end. The LIGHTS rocker swaps cabinets instantly. Reduced motion shows green LEDs static.
 
 **Key Characteristics:**
 - Whole-rack-unit vertical rhythm (48px), enforced by CSS heights and padded to the boundary by `rack.js`.
@@ -228,13 +234,16 @@ A powder-coated white cabinet with black steel rails, grey aluminium plates, whi
 - **Tape** (`tape`) and **Ink** (`ink`): label tape and its thermal print, the blog sheet and its type. Identical in both cabinets. **Tape 2** (`tape-2`) is the greyer stock for code on the sheet.
 - **Rail** (`rail`), **Rail Edge** (`rail-edge`), **Rail Ink** (`rail-ink`), **Hole** (`hole`): the steel frame, its inset edge line, the U numbers, and the mounting holes. The footer is a blanking panel in rail steel. Black cabinet: `#050506` / `#45454c` / unchanged / `#2a2a2e`.
 - **Jack** (`jack`) and **Jack Slot** (`jack-slot`): every RJ45 socket, USB socket, and the rocker housing. Black cabinet: `#0a0a0b` / `#303035`.
-- **Bezel** (`bezel`), **Bezel Highlight** (`bezel-hi`), **Bezel Print** (`bezel-print`): the 4U server front, its top lip, and the light grey ink used for descriptions printed on it and for the service tag stock. Black cabinet: `#17171a` / `#34343a`.
-- **Sled** (`sled`), **Sled Highlight** (`sled-hi`), **Handle** (`handle`), **Handle Shade** (`handle-lo`): hot-swap drive sleds and their aluminium handle bar. Black cabinet sled: `#222226` / `#36363c`.
+- **Bezel** (`bezel`), **Bezel Highlight** (`bezel-hi`), **Bezel Print** (`bezel-print`): the 4U server front, its top lip, and the light grey ink used for descriptions printed on it and for the service tag stock. Black cabinet: `#383c44` / `#6a707c`.
+- **Void** (`void`), **Post** (`post`), **Ear** (`ear-hi`, `ear-lo`): the open cabinet between servers, the mounting posts in it, and the bare aluminium rack ears. Black cabinet: `#030304` / `#1e1e22` / `#b9babb` / `#7e8084`.
+- **Sled** (`sled`), **Sled Highlight** (`sled-hi`), **Handle** (`handle`), **Handle Shade** (`handle-lo`): hot-swap drive sleds and their aluminium handle bar. Black cabinet sled: `#17181b` / `#3c3f46`.
 - **Strap** (`strap`): velcro straps across the loom. Black cabinet: `#3d3d44`.
 - **Plug Body** (`plug-body`) and **Plug Edge** (`plug-edge`): the clear RJ45 plug and its outline.
 
 ### Named Rules
 **The Legend Rule.** Cable colours mean what the legend says (blue personal, yellow university, green writing, orange off-site) and nothing else. A new link picks its colour by where it goes, never by taste.
+
+**The Three Materials Rule.** Cabinet, mount and machine never share a tone: the void is black, the ears are bare aluminium, the server face is gunmetal with darker sleds set into it.
 
 **The White Tape Rule.** Tape and ink do not change between cabinets. Only metal changes: rack, plate, rails, holes, jacks, bezels, sleds, straps.
 
@@ -267,11 +276,13 @@ The page is a three-column grid: a 44px rail, a fluid bay, a 44px rail (`rail-w`
 
 The bay is a vertical stack of equipment, each piece a whole number of rack units: 1U top strip, 1U vent, 4U name panel, 1U or 2U patch panels, 1U legend, 1U footer blanking panel. Vents separate every panel and are the only empty rows; a half vent (24px) exists but is unused on the shipped pages. Panels inset their content by `panel-inset` (clamp(40px, 5vw, 96px)); mounting screws sit 12px in from each edge, centred on 1U panels and 24px from the top on tall ones. `rack.js` measures every `.panel`, `.server` and `.bezel` after fonts load and on resize, and pads the bottom to the next 48px boundary so panel edges land on the ruler.
 
-The name panel is a 3fr / 2fr grid with the right column intentionally empty; tape lines beneath the display tape stack with 12px gaps and start 28px below. Ports are a three-column grid (number, jack, cable) with 16px column gap, 8px vertical padding and a 1U minimum row height; a port's description sits on a second row indented 22px. The cable runs from 16px behind the jack out through the panel's ear, stopping 18px short of the rail. Servers bleed to the rail edges (negative `panel-inset` margin), stand a fixed 4U tall, and are stacked with a 1U plate gap; their ears are 30px wide.
+The name panel is a 3fr / 2fr grid with a cable run in the right column (see Cable Run); tape lines beneath the display tape stack with 12px gaps and start 28px below. Ports are a three-column grid (number, jack, cable) with 16px column gap, 8px vertical padding and a 1U minimum row height; a port's description sits on a second row indented 22px. The cable runs from 16px behind the jack out through the panel's ear, stopping 18px short of the rail. Servers bleed to the rail edges (negative `panel-inset` margin), stand a fixed 4U tall, and are stacked with a 1U gap of open cabinet; their ears are 30px wide.
 
 Blog list uses the same ports. A post is a 72ch sheet in a `minmax(0, 72ch) 1fr` grid with a 112px loom absolutely positioned to its right, running from 2U above the sheet to 3U below it so it appears to enter from the vent above and leave through the vent below. Straps repeat every 2U.
 
 Spacing steps observed and reused: 8, 10, 12, 16, 18, 22, 24, 28, 36, 40, 48. All section heights resolve to multiples of 48.
+
+**Responsive (max-width 1240px):** server IO blocks are hidden and bezels grow in whole units from a 4U minimum. At 1080px and below the sleds drop to their own row.
 
 **Responsive (max-width 720px):** rails narrow to 22px and lose the ruler; panel inset drops to 20px and screws shrink to 8px; the name grid collapses to one column and the name panel's vertical padding to 32px; port tails, cable flags and server IO blocks are hidden; the nav jack becomes a 12px round LED bezel; bezels become auto-height with a 4U minimum and their front row goes horizontal; sleds go full width at 88px; the loom is removed and the sheet takes the full bay.
 
@@ -315,6 +326,7 @@ The whole row is the link: a two-digit mono number, an RJ45 jack with a 5px LED,
 - **Label:** tape at 1rem, optional 14px inline brand SVG. **Tail:** optional 0.875rem Barlow 500 chip in plate colour riding the cable (a date in mono for posts). **Description:** optional second row at 0.9375rem, max 62ch.
 - **Plug:** 34×16px, plug-body gradient, plug-edge outline, gold contacts at the tip, skewed latch on top, boot in cable colour.
 - **Hover / Focus:** label tape inverts; the cable flag (mono 0.75rem tape, the far end's host) fades in 44px from the right end and slides up 4px (0.16s opacity, 0.22s `cubic-bezier(0.16,1,0.3,1)`); the jack LED runs `act` (green/amber, 0.5s, 2 steps, infinite). Focus ring 2px `cable-orange`, 3px offset.
+- **Socket:** a 12×24px jack at the rail edge that the plug slides 11px into on hover or focus, while a white tracer crosses the jacket once (0.75s).
 - **Rows:** separated by a 1px `plate-lo` rule; 1U minimum each.
 - **Narrow:** tail and flag hidden, cable shortened, description spans the full row.
 
@@ -324,24 +336,31 @@ The top strip is a 1U panel: wordmark tape at left (0.9375rem), two nav ports an
 - **Rocker:** a 40×20px jack-coloured housing with two 15px paddles; the pressed paddle is darker and squashed to 85% height (0.15s). Left paddle = white cabinet, right = black. `aria-pressed` mirrors the cabinet and the label reads "Switch to the black/white cabinet". Stores `cabinet` in localStorage; the OS scheme wins when nothing is stored.
 - **Narrow:** nav jack becomes a 12px round LED bezel; tapes drop to 0.75rem / 0.6875rem.
 
+### Patch Panel
+Any panel that holds ports: `bezel` gunmetal face, `rail-ink` print, 30px bare aluminium ears (12px below 720px) with a screw top and bottom. Plugs and rail sockets sit on top of the ear. Name, legend and top strip stay plain faceplates.
+
+### Cable Run
+A strapped loom down the right of the name panel, from the vent above to the vent below, coloured by the legend. Home has five cables for its five ports, projects five for its five servers, blog lists carry the six-run writing trunk. Hovering or focusing the nth link runs a tracer down the nth cable. Hidden below 720px.
+
 ### Server (project)
 A 4U machine bolted rail to rail on `/projects`, bleeding past the panel inset to the rails.
-- **Bezel:** `bezel` with a 6px dot texture, bezel seat shadow, `rail-ink` type; 30px ears at each side in `#2c2c31` with one pan-head screw in each corner.
+- **Bezel:** `bezel` with a 6px dot texture, bezel seat shadow, `rail-ink` type; 30px bare aluminium ears at each side, a screw top and bottom and a 104px pull handle in the category colour between them.
+- **Light bar:** a 3px LED strip along the bottom lip in `bar-blue` or `bar-yellow`, with a faint spill into the gap below (16% at most). It sweeps on left to right at load and brightens on hover or focus, while hover also lifts the machine 4px.
 - **Front column:** 36px round power button (open-ring glyph drawn with borders) above three 8px LEDs: link (up), ident (blue), spare (off).
 - **Identity:** name on a 1.125rem tape, a 0.9375rem tail, a description printed in `bezel-print` at 0.9375rem, max 56ch.
-- **Sleds:** 240×120px `sled` blocks with a 4px dot texture, a full-width aluminium handle with a latch button, a link LED and an ident LED at top-right, a mono bay counter stamped bottom-right, and a plain tape (Barlow 500 0.9375rem, or mono 0.8125rem for a URL) with a 15px brand SVG. Each sled is a link; hover turns its tape yellow and blinks its link LED.
-- **IO block:** two USB sockets, a round key lock, two 44×36px NICs; the first is patched with the server's category cable (9px lead) running behind the ear, the second is unpopulated. Hidden below 720px.
+- **Sleds:** 240×120px `sled` blocks with a 4px dot texture, a full-width aluminium handle with a latch button, a link LED and an ident LED at top-right, a mono bay counter stamped bottom-right, and a plain tape (Barlow 500 0.9375rem, or mono 0.8125rem for a URL) with a 15px brand SVG. Each sled is a link; a ten-segment activity row under the handle, moved by `rack.js`; hover turns its tape yellow, blinks its link LED and lifts the sled 3px. A machine with a single sled gets a louvred blanking plate in the other bay.
+- **IO block:** two USB sockets, a round key lock, two 44×36px NICs; the first is patched with the server's category cable (9px lead) running behind the ear, the second is unpopulated. Hidden at 1240px and below.
 - **Service tag:** a mono 0.6875rem pull-out in `bezel-print` at bottom-left carrying the port number.
-- **Stacking:** 1U of plate between machines; category colour via `.server.blue` / `.server.yellow`.
+- **Stacking:** 1U of open cabinet between machines, with the category cable running down behind the right ear; category colour via `.server.blue` / `.server.yellow`.
 
 ### Sheet (blog post)
 A 72ch printed sheet on the plate, held by two translucent tape strips at its top corners (64×20px, rotated −4° and 3°). `tape` background, `ink` text, 1.5px radius, sheet lift shadow, `clamp(24px, 4vw, 48px)` padding. Title in headline tape voice, date in mono under a `plate-lo` rule, then prose at 1.0625rem / 1.6. Links underline in `cable-blue` (2px, 3px offset) and turn blue on hover; code sits on `tape-2`; blockquotes carry a 1px `plate-lo` bar. The green loom (six 9px runs, alternate runs at 92% brightness, strapped every 2U) runs beside it.
 
 ### Legend
-A 1U panel: LEGEND tape at 0.75rem followed by four term/definition pairs; each term is a 22×6px cable swatch, a condensed upper-case colour name, and a Barlow 500 definition. Wraps with 10px × 22px gaps.
+Home page only; the projects page already names its two colours on the PERSONAL and UNIVERSITY tapes. A 1U panel: LEGEND tape at 0.75rem followed by four term/definition pairs; each term is a 22×6px cable swatch, a condensed upper-case colour name, and a Barlow 500 definition. Wraps with 10px × 22px gaps.
 
 ### Footer
-A 1U blanking panel in `rail` steel with `rail-ink` print at 0.875rem / 500, dark screws, copyright at left, "Groningen" at right. Links hover to `cable-yellow`.
+A 1U blanking panel in `rail` steel with `rail-ink` print at 0.875rem / 500, dark screws, copyright only. Links hover to `cable-yellow`.
 
 ### LEDs
 7px round; off is `led-off` with an inset ring. `.led.up` is green with a 5px glow; on load it runs `linkup` (off → amber → green, 0.6s, `cubic-bezier(0.16,1,0.3,1)`) delayed `0.25s + --i × 80ms`, once. Under `prefers-reduced-motion: reduce` every transition and animation is off and LEDs render green static.

@@ -8,6 +8,7 @@
         </div>
       </div>
     </div>
+    <div class="loom run" aria-hidden="true"><i class="c green"></i><i class="c green"></i><i class="c green"></i><i class="c green"></i><i class="c green"></i><i class="c green"></i></div>
   </section>
 
   <div class="vent" aria-hidden="true"></div>
@@ -19,7 +20,7 @@
       <ul class="ports">
         {{ range $i, $p := $pages }}
         <li>
-          <a class="port green" href="{{ $p.Permalink }}">
+          <a class="port green" href="{{ $p.RelPermalink }}">
             <span class="num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
             <span class="jack" aria-hidden="true"><span class="led up" style="--i:{{ $i }}"></span></span>
             <span class="cable">
