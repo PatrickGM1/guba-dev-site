@@ -49,10 +49,10 @@
   --strap: #1c1c1e;
 
   /* Cable colour code. Fixed meaning, printed in the legend. */
-  --c-blue: #1e63d0;         /* personal */
-  --c-yellow: #f2b807;       /* university */
-  --c-green: #22a35a;        /* writing */
-  --c-orange: #f26b1d;       /* off-site */
+  --c-blue: #1e63d0;         /* personal: MTP trunk fibre */
+  --c-yellow: #f2b807;       /* writing: LC duplex fibre */
+  --c-green: #22a35a;        /* university: copper */
+  --c-orange: #f26b1d;       /* off-site: copper, RJ45 */
 
   --led-off: #3a3a3e;
   --led-amber: #ffb020;
@@ -509,6 +509,23 @@ h1.tape {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 22'%3E%3ClinearGradient id='b' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.5' stop-color='%23dfe4e2'/%3E%3Cstop offset='1' stop-color='%23aab1ae'/%3E%3C/linearGradient%3E%3Crect x='.5' y='.5' width='41' height='21' rx='1.5' fill='url(%23b)' fill-opacity='.62' stroke='%237d8481'/%3E%3Cpath d='M10 2.5h31v17H10z' fill='%23e9eceb'/%3E%3Cpath d='M10 3h18v2H10z' fill='%23ffc48f'/%3E%3Cpath d='M10 5h18v2H10z' fill='%23f28a2e'/%3E%3Cpath d='M10 7h18v2H10z' fill='%23a5dcb9'/%3E%3Cpath d='M10 9h18v2H10z' fill='%232f6fd6'/%3E%3Cpath d='M10 11h18v2H10z' fill='%23a9c8f7'/%3E%3Cpath d='M10 13h18v2H10z' fill='%232fa35c'/%3E%3Cpath d='M10 15h18v2H10z' fill='%23d3b296'/%3E%3Cpath d='M10 17h18v2H10z' fill='%238a5a36'/%3E%3Cpath d='M28 2h13v18H28z' fill='%233b3f3d'/%3E%3Cpath d='M29 3h11v16H29z' fill='%23a87420'/%3E%3Cpath d='M29 3h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 5h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 7h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 9h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 11h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 13h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 15h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 17h11v1H29z' fill='%23ffd36b'/%3E%3Cpath d='M29 3h2.5v16H29z' fill='%23fff' opacity='.35'/%3E%3Cpath d='M8.5 1v20M10.5 1v20' stroke='%236f7673' stroke-width='.8' opacity='.7'/%3E%3Cpath d='M1.5 1.8h39' stroke='%23fff' stroke-width='1.2' opacity='.85'/%3E%3Cpath d='M1.5 20.3h39' stroke='%23000' opacity='.22'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
 }
+/* Personal runs are MTP trunks: one jacket, a blue pull housing with a key,
+   and a black ferrule with two guide pins. */
+.port.blue .plug { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 22'%3E%3Crect x='0' y='4' width='9' height='14' rx='1' fill='%232b2e33'/%3E%3Cpath d='M0 5h9v1h-9z' fill='%23fff' opacity='.25'/%3E%3Crect x='7' y='1' width='25' height='20' rx='1.5' fill='%232f74e0'/%3E%3Cpath d='M8 2h23v1h-23z' fill='%23fff' opacity='.55'/%3E%3Cpath d='M8 18h23v2h-23z' fill='%23000' opacity='.25'/%3E%3Cpath d='M10 4h1v14h-1z' fill='%23143f8a'/%3E%3Cpath d='M12 4h1v14h-1z' fill='%23143f8a'/%3E%3Cpath d='M14 4h1v14h-1z' fill='%23143f8a'/%3E%3Cpath d='M16 4h1v14h-1z' fill='%23143f8a'/%3E%3Cpath d='M20 8h12v6h-12z' fill='%231b55b5'/%3E%3Cpath d='M20 8h12v1h-12z' fill='%23fff' opacity='.35'/%3E%3Cpath d='M21 4h3v2h-3z' fill='%23fff'/%3E%3Cpath d='M32 4h2v14h-2z' fill='%238f959b'/%3E%3Cpath d='M34 5h5v12h-5z' fill='%2317181b'/%3E%3Cpath d='M34 5h5v1h-5z' fill='%23fff' opacity='.3'/%3E%3Cpath d='M38 8h1v6h-1z' fill='%239fd2ff'/%3E%3Cpath d='M39 6h3v1h-3z' fill='%23e9edf0'/%3E%3Cpath d='M39 15h3v1h-3z' fill='%23e9edf0'/%3E%3C/svg%3E"); }
+.port.blue .jack::before { left: 4px; bottom: 5px; width: 18px; height: 6px; box-shadow: inset 0 0 0 1px #6b6f78; }
+
+/* Writing runs are LC duplex: two thin yellow fibres side by side, each with
+   its own boot, latch and white ceramic ferrule. */
+.port.yellow { --pair: linear-gradient(#000 0 3px, transparent 3px 8px, #000 8px); }
+.port.yellow .plug { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 22'%3E%3Cpath d='M0 4h8v4h-8z' fill='%23f1f1ec'/%3E%3Cpath d='M0 7h8v1h-8z' fill='%23000' opacity='.25'/%3E%3Cpath d='M12 3L27 1h3v2z' fill='%237fb0f5'/%3E%3Cpath d='M8 3h24v6h-24z' fill='%232f74e0'/%3E%3Cpath d='M8 3h24v1h-24z' fill='%23fff' opacity='.5'/%3E%3Cpath d='M8 8h24v1h-24z' fill='%23000' opacity='.28'/%3E%3Cpath d='M24 5h5v2h-5z' fill='%23143f8a'/%3E%3Cpath d='M32 4h3v4h-3z' fill='%23c9ced2'/%3E%3Cpath d='M35 5h6v2h-6z' fill='%23fffdf4'/%3E%3Cpath d='M35 6h6v1h-6z' fill='%23b9b7ab'/%3E%3Cpath d='M0 15h8v4h-8z' fill='%23f1f1ec'/%3E%3Cpath d='M0 18h8v1h-8z' fill='%23000' opacity='.25'/%3E%3Cpath d='M12 14L27 12h3v2z' fill='%237fb0f5'/%3E%3Cpath d='M8 14h24v6h-24z' fill='%232f74e0'/%3E%3Cpath d='M8 14h24v1h-24z' fill='%23fff' opacity='.5'/%3E%3Cpath d='M8 19h24v1h-24z' fill='%23000' opacity='.28'/%3E%3Cpath d='M24 16h5v2h-5z' fill='%23143f8a'/%3E%3Cpath d='M32 15h3v4h-3z' fill='%23c9ced2'/%3E%3Cpath d='M35 16h6v2h-6z' fill='%23fffdf4'/%3E%3Cpath d='M35 17h6v1h-6z' fill='%23b9b7ab'/%3E%3Cpath d='M13 2h6v18h-6z' fill='%23d9dcdd'/%3E%3Cpath d='M13 2h1v18h-1z' fill='%23fff'/%3E%3Cpath d='M18 2h1v18h-1z' fill='%23000' opacity='.3'/%3E%3C/svg%3E"); }
+.port.yellow .cable::before { height: 11px; margin-top: -5.5px; border-radius: 0; box-shadow: none; -webkit-mask: var(--pair); mask: var(--pair); }
+.port.yellow .cable::after { height: 15px; margin-top: -7.5px; -webkit-mask: linear-gradient(#000 0 7px, transparent 7px 8px, #000 8px); mask: linear-gradient(#000 0 7px, transparent 7px 8px, #000 8px); }
+.port.yellow .plug i { top: 2.5px; height: 17px; clip-path: polygon(0 15%, 100% 0, 100% 41%, 0 33%, 0 67%, 100% 59%, 100% 100%, 0 85%); }
+.port.yellow .jack::before { left: 4px; bottom: 4px; width: 14px; height: 6px; background: linear-gradient(90deg, #2f74e0 0 6px, transparent 6px 8px, #2f74e0 8px); }
+
+/* fibre ends inside the boot; the plug in front of it is not see-through */
+.port.blue .cable::before, .port.yellow .cable::before { right: 46px; }
+
 /* Hot port: the plug seats in the rail socket and a tracer runs the jacket */
 .port .plug { transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
 .port:hover .plug, .port:focus-visible .plug { transform: translateX(var(--seat, 11px)); }
@@ -596,11 +613,11 @@ h1.tape {
   background: var(--c-blue);
   box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.18), inset 1px 0 0 rgba(255, 255, 255, 0.25);
 }
-.servers li:has(.yellow)::before { background: var(--c-yellow); }
+.servers li:has(.server.green)::before { background: var(--c-green); }
 .servers li:has(.server.orange)::before { background: var(--c-orange); }
 
 .server { --cable: var(--c-blue); --bar: #4d94ff; --bar-spill: rgba(77, 148, 255, 0.16); position: relative; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
-.server.yellow { --cable: var(--c-yellow); --bar: #ffc928; --bar-spill: rgba(255, 201, 40, 0.13); }
+.server.green { --cable: var(--c-green); --bar: #3ecf7c; --bar-spill: rgba(62, 207, 124, 0.13); }
 .server.orange { --cable: var(--c-orange); --bar: #ff8a45; --bar-spill: rgba(255, 138, 69, 0.14); }
 /* light bar along the bottom lip, spilling into the gap below */
 .server::after {
@@ -1046,10 +1063,10 @@ footer.panel::before, footer.panel::after { background: linear-gradient(90deg, t
 .sheet::before { left: 24px; transform: rotate(-4deg); }
 .sheet::after { right: 24px; transform: rotate(3deg); }
 
-/* the loom: the writing trunk, six green runs beside the sheet, held by
+/* the loom: the writing trunk, six yellow runs beside the sheet, held by
    velcro straps every 2U, running in from the vent above and out below */
 .loom {
-  --cable: var(--c-green);
+  --cable: var(--c-yellow);
   position: absolute;
   top: calc(-2 * var(--u));
   bottom: calc(-4 * var(--u)); /* runs on behind the next panel, wherever rack.js puts it */
@@ -1074,7 +1091,7 @@ footer.panel::before, footer.panel::after { background: linear-gradient(90deg, t
 .loom.left { right: auto; left: 0; }
 .loom .c:nth-child(2n) { filter: brightness(0.92); }
 .loom .c.blue { --cable: var(--c-blue); }
-.loom .c.yellow { --cable: var(--c-yellow); }
+.loom .c.green { --cable: var(--c-green); }
 .loom .c.orange { --cable: var(--c-orange); }
 /* the hovered link's cable carries the same tracer as its port */
 .loom .c::after {

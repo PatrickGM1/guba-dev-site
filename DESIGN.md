@@ -22,7 +22,8 @@ colors:
   ear-hi: "#dcdcd8"
   ear-lo: "#a3a3a0"
   bar-blue: "#4d94ff"
-  bar-yellow: "#ffc928"
+  bar-green: "#3ecf7c"
+  bar-orange: "#ff8a45"
   bezel-print: "#d8d8d3"
   sled: "#2b2b30"
   sled-hi: "#3d3d44"
@@ -219,8 +220,8 @@ A powder-coated white cabinet with black steel rails, grey aluminium plates, whi
 ### Primary
 - **Cable Orange** (`cable-orange`): off-site links. The default `--cable` on a port, the focus ring on every focusable element (2px solid, 3px offset), and the tape colour it implies for off-site headings. Orange is the most-clicked path (GitHub, LinkedIn) and the only cable colour in the first viewport's patch panel.
 - **Cable Blue** (`cable-blue`): personal work. Personal project servers, the PROJECTS port on home, link underlines in blog prose (2px, 3px offset).
-- **Cable Yellow** (`cable-yellow`): university work. University servers and the UNIVERSITY heading tape. Doubles as the text-selection highlight, the footer link hover, and the sled tape hover; yellow is the only cable colour whose tape carries dark ink instead of white.
-- **Cable Green** (`cable-green`): writing. The BLOG port, the POSTS heading tape, blog-list ports, and the six-run loom beside a post.
+- **Cable Yellow** (`cable-yellow`): writing, run as LC duplex fibre. The BLOG port, the POSTS heading tape, blog-list ports, and the six-run loom beside a post. Doubles as the text-selection highlight, the footer link hover, and the sled tape hover; yellow is the only cable colour whose tape carries dark ink instead of white.
+- **Cable Green** (`cable-green`): university work. University servers and the UNIVERSITY heading tape.
 
 ### Secondary
 - **Link Green** (`led-green`) and **Link Amber** (`led-amber`): LED states only, always with a matching 4–5px glow. Green is link-up; amber is the transient state in the link-up and the blink in the activity animation. Never used for text or surfaces.
@@ -241,7 +242,7 @@ A powder-coated white cabinet with black steel rails, grey aluminium plates, whi
 - **Plug Body** (`plug-body`) and **Plug Edge** (`plug-edge`): the clear RJ45 plug and its outline.
 
 ### Named Rules
-**The Legend Rule.** Cable colours mean what the legend says (blue personal, yellow university, green writing, orange off-site) and nothing else. A new link picks its colour by where it goes, never by taste.
+**The Legend Rule.** Cable colours mean what the legend says (blue personal, green university, yellow writing, orange off-site) and nothing else. A new link picks its colour by where it goes, never by taste.
 
 **The Three Materials Rule.** Cabinet, mount and machine never share a tone: the void is black, the ears are bare aluminium, the server face is gunmetal with darker sleds set into it.
 
@@ -324,8 +325,9 @@ The whole row is the link: a two-digit mono number, an RJ45 jack with a 5px LED,
 - **Cable colour:** `--cable` from the legend; orange by default, `.blue`, `.yellow`, `.green` override.
 - **Jack:** 26×22px `jack` block with a 12×5px `jack-slot`, LED top-right; a 14×10px strain-relief boot (cable colour at 78% brightness) where the cable leaves it.
 - **Label:** tape at 1rem, optional 14px inline brand SVG. **Tail:** optional 0.875rem Barlow 500 chip in plate colour riding the cable (a date in mono for posts). **Description:** optional second row at 0.9375rem, max 62ch.
-- **Plug:** 42×22px inline SVG seen from the pin side: clear body with the jacket crimped in, eight conductors in T568B order (striped ones drawn as a tint), eight gold contacts at the tip. The boot is a ribbed 18px taper in cable colour.
-- **Hover / Focus:** label tape inverts; the cable flag (mono 0.75rem tape, the far end's host) fades in 44px from the right end and slides up 4px (0.16s opacity, 0.22s `cubic-bezier(0.16,1,0.3,1)`); the jack LED runs `act` (green/amber, 0.5s, 2 steps, infinite). Focus ring 2px `cable-orange`, 3px offset.
+- **Connector by cable:** orange is copper with an RJ45 plug, blue is an MTP trunk (blue pull housing, key, black ferrule, two guide pins), yellow is LC duplex (two 3px fibres, two blue bodies with latches in a grey clip, white ferrules). All three are 42×22px inline SVGs, and the jack at the left end matches.
+- **RJ45 plug:** 42×22px inline SVG seen from the pin side: clear body with the jacket crimped in, eight conductors in T568B order (striped ones drawn as a tint), eight gold contacts at the tip. The boot is a ribbed 18px taper in cable colour.
+- **Hover / Focus:** label tape inverts; the cable flag (mono 0.75rem tape, the far end's host) fades in 56px from the right end and slides up 4px (0.16s opacity, 0.22s `cubic-bezier(0.16,1,0.3,1)`); the jack LED runs `act` (green/amber, 0.5s, 2 steps, infinite). Focus ring 2px `cable-orange`, 3px offset.
 - **Socket:** a 12×24px jack at the rail edge that the plug slides 11px into on hover or focus, while a white tracer crosses the jacket once (0.75s).
 - **Rows:** separated by a 1px `plate-lo` rule; 1U minimum each.
 - **Narrow:** tail and flag hidden, cable shortened, description spans the full row.
@@ -345,13 +347,13 @@ A strapped loom down the right of the name panel, from the vent above to the ven
 ### Server (project)
 A 4U machine bolted rail to rail on `/projects`, bleeding past the panel inset to the rails.
 - **Bezel:** `bezel` with a 6px dot texture, bezel seat shadow, `rail-ink` type; 30px bare aluminium ears at each side, a screw top and bottom and a 104px pull handle in the category colour between them.
-- **Light bar:** a 3px LED strip along the bottom lip in `bar-blue` or `bar-yellow`, with a faint spill into the gap below (16% at most). It sweeps on left to right at load and brightens on hover or focus, while hover also lifts the machine 4px.
+- **Light bar:** a 3px LED strip along the bottom lip in `bar-blue`, `bar-green` or `bar-orange`, with a faint spill into the gap below (16% at most). It sweeps on left to right at load and brightens on hover or focus, while hover also lifts the machine 4px.
 - **Front column:** 36px round power button (open-ring glyph drawn with borders) above three 8px LEDs: link (up), ident (blue), spare (off).
 - **Identity:** name on a 1.125rem tape, a 0.9375rem tail, a description printed in `bezel-print` at 0.9375rem, max 56ch.
 - **Sleds:** 240×120px `sled` blocks with a 4px dot texture, a full-width aluminium handle with a latch button, a link LED and an ident LED at top-right, a mono bay counter stamped bottom-right, and a plain tape (Barlow 500 0.9375rem, or mono 0.8125rem for a URL) with a 15px brand SVG. Each sled is a link; a ten-segment activity row under the handle, moved by `rack.js`; hover turns its tape yellow, blinks its link LED and lifts the sled 3px. A machine with a single sled gets a louvred blanking plate in the other bay.
 - **IO block:** two USB sockets, a round key lock, two 44×36px NICs; the first is patched with the server's category cable (9px lead) running behind the ear, the second is unpopulated. Hidden at 1240px and below.
 - **Service tag:** a mono 0.6875rem pull-out in `bezel-print` at bottom-left carrying the port number.
-- **Stacking:** 1U of open cabinet between machines, with the category cable running down behind the right ear; category colour via `.server.blue` / `.server.yellow`.
+- **Stacking:** 1U of open cabinet between machines, with the category cable running down behind the right ear; category colour via `.server.blue` / `.server.green` / `.server.orange`.
 
 ### Sheet (blog post)
 A 72ch printed sheet on the plate, held by two translucent tape strips at its top corners (64×20px, rotated −4° and 3°). `tape` background, `ink` text, 1.5px radius, sheet lift shadow, `clamp(24px, 4vw, 48px)` padding. Title in headline tape voice, date in mono under a `plate-lo` rule, then prose at 1.0625rem / 1.6. Links underline in `cable-blue` (2px, 3px offset) and turn blue on hover; code sits on `tape-2`; blockquotes carry a 1px `plate-lo` bar. The green loom (six 9px runs, alternate runs at 92% brightness, strapped every 2U) runs beside it.
