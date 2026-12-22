@@ -620,9 +620,11 @@ h1.tape {
   box-shadow: inset -2px 0 0 rgba(0, 0, 0, 0.18), inset 1px 0 0 rgba(255, 255, 255, 0.25);
 }
 .servers li:has(.yellow)::before { background: var(--c-yellow); }
+.servers li:has(.server.orange)::before { background: var(--c-orange); }
 
 .server { --cable: var(--c-blue); --bar: #4d94ff; --bar-spill: rgba(77, 148, 255, 0.16); position: relative; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
 .server.yellow { --cable: var(--c-yellow); --bar: #ffc928; --bar-spill: rgba(255, 201, 40, 0.13); }
+.server.orange { --cable: var(--c-orange); --bar: #ff8a45; --bar-spill: rgba(255, 138, 69, 0.14); }
 /* light bar along the bottom lip, spilling into the gap below */
 .server::after {
   content: "";
@@ -867,9 +869,10 @@ h1.tape {
 }
 /* keep the pointer on the sled while it lifts off the bottom edge */
 .sled::before { content: ""; position: absolute; inset: 0 0 -4px; }
-/* a machine with one drive gets a blanking plate in the other bay */
+/* a machine with one drive gets a blanking plate in the other bay, and a job
+   (.blank, nothing to link to) gets one in its only bay */
 @media (min-width: 1241px) {
-  .bays:has(.sled:only-child)::before {
+  .bays:has(.sled:only-child)::before, .bays.blank::before {
     content: "";
     width: 240px;
     height: 120px;
@@ -1200,7 +1203,7 @@ footer.panel::before, footer.panel::after { background: linear-gradient(90deg, t
 /* Middling rack: the IO block goes first, then the drives drop to their own row */
 @media (max-width: 1240px) {
   .bezel { height: auto; min-height: calc(var(--u) * 4); }
-  .io { display: none; }
+  .io, .bays.blank { display: none; }
 }
 @media (max-width: 1080px) {
   .bezel { padding-bottom: 32px; }
