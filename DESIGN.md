@@ -340,7 +340,7 @@ The top strip is a 1U panel: wordmark tape at left (0.9375rem), two nav ports an
 Any panel that holds ports: `bezel` gunmetal face, `rail-ink` print, 30px bare aluminium ears (12px below 720px) with a screw top and bottom. Plugs and rail sockets sit on top of the ear. Name, legend and top strip stay plain faceplates.
 
 ### Cable Run
-A strapped loom down the right of the name panel, from the vent above to the vent below, coloured by the legend. Home has five cables for its five ports, projects five for its five servers, blog lists carry the six-run writing trunk. Hovering or focusing the nth link runs a tracer down the nth cable. Hidden below 720px.
+A strapped loom down the right of the name panel, from the vent above to the vent below, coloured by the legend. Home has six cables for its six ports, projects five for its five servers, blog lists carry the six-run writing trunk. Hovering or focusing the nth link runs a tracer down the nth cable. Hidden below 720px.
 
 ### Server (project)
 A 4U machine bolted rail to rail on `/projects`, bleeding past the panel inset to the rails.
