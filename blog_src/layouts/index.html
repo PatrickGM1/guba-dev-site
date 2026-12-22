@@ -8,19 +8,19 @@
         </div>
       </div>
     </div>
-    <div class="loom run" aria-hidden="true"><i class="c green"></i><i class="c green"></i><i class="c green"></i><i class="c green"></i><i class="c green"></i><i class="c green"></i></div>
+    <div class="loom run" aria-hidden="true"><i class="c yellow"></i><i class="c yellow"></i><i class="c yellow"></i><i class="c yellow"></i><i class="c yellow"></i><i class="c yellow"></i></div>
   </section>
 
   <div class="vent" aria-hidden="true"></div>
 
   <section class="panel tall" aria-labelledby="posts">
-    <h2 id="posts"><span class="tape green">Posts</span></h2>
+    <h2 id="posts"><span class="tape yellow">Posts</span></h2>
     {{ $pages := where .Site.RegularPages "Type" "posts" }}
     {{ if $pages }}
       <ul class="ports">
         {{ range $i, $p := $pages }}
         <li>
-          <a class="port green" href="{{ $p.RelPermalink }}">
+          <a class="port yellow" href="{{ $p.RelPermalink }}">
             <span class="num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
             <span class="jack" aria-hidden="true"><span class="led up" style="--i:{{ $i }}"></span></span>
             <span class="cable">
@@ -38,7 +38,7 @@
     {{ else }}
       <ul class="ports">
         <li>
-          <div class="port green empty-port">
+          <div class="port yellow empty-port">
             <span class="num" aria-hidden="true">01</span>
             <span class="jack" aria-hidden="true"><span class="led"></span></span>
             <span class="cable"><span class="tape lbl">No posts yet</span><span class="tail">port unpopulated</span></span>
